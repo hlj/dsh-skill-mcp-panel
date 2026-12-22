@@ -35,7 +35,7 @@ dsh plugin --profile web add @hlj/dsh-skill-mcp-panel
 也可以直接从 GitHub 安装。建议固定到发布 tag，避免之后推送悄悄改变实际运行的代码：
 
 ```sh
-dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.1
+dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.2
 ```
 
 将 `web` 替换为你要使用的 DSH profile。安装后正常启动该 profile，在左侧边栏打开 **技能与MCP** 即可。

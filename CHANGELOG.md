@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-12-22
+
+### Fixed
+
+- Keep the pre-rename HTTP API path and plugin gate header working as a
+  compatibility alias. An already-loaded Client from before the package rename
+  no longer receives an empty 405 response and fails while parsing JSON.
+
 ## [0.4.1] - 2026-12-22
 
 Initial public release.

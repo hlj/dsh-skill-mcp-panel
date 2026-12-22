@@ -44,7 +44,7 @@ dsh --profile <profile>
 - `test/client.test.mjs` 的模块 ID 断言
 - `index.js` 的导出 `name`（用于日志与诊断，最好保持一致）
 
-内部 HTTP 路由、`x-dsh-plugin` 请求头和 CSS id 也使用 `dsh-skill-mcp-panel` 前缀；如果需要修改，必须同时改 Host、Client 和测试。
+内部 HTTP 路由和 `x-dsh-plugin` 请求头使用 `dsh-skill-mcp-panel` 前缀。Host 还保留旧前缀 `dsh-mcp-skill-panel` 的路由和请求头别名，避免改名后已经加载的旧 Client 报错；不要直接移除这个兼容入口。
 
 ## 兼容性与依赖
 
@@ -66,7 +66,7 @@ dsh --profile <profile>
 4. 创建并推送版本 tag：
 
    ```sh
-   git tag -a v0.4.1 -m "v0.4.1"
+   git tag -a v0.4.2 -m "v0.4.2"
    git push origin main --tags
    ```
 
@@ -74,5 +74,5 @@ dsh --profile <profile>
 
 ```sh
 dsh plugin --profile web add @hlj/dsh-skill-mcp-panel
-dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.1
+dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.2
 ```

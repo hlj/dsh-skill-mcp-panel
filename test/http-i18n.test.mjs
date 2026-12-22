@@ -20,7 +20,7 @@ process.env.DSH_PROFILE_DIR = profile;
 writeFileSync(join(home, 'cordis.patch.yml'), '[]\n', 'utf8');
 writeFileSync(join(profile, 'cordis.patch.yml'), '[]\n', 'utf8');
 
-let handler = null;
+const routes = new Map();
 const tools = new Map();
 const ctx = {
   inject(names, callback) {
@@ -28,7 +28,7 @@ const ctx = {
       callback({
         get: () => ({
           register(registration) {
-            handler = registration.handler;
+            routes.set(registration.path, registration.handler);
             return () => {};
           },
         }),
@@ -47,16 +47,19 @@ const ctx = {
   },
 };
 apply(ctx);
-assert.equal(typeof handler, 'function');
+assert.equal(typeof routes.get('/dsh-skill-mcp-panel/api'), 'function');
+assert.equal(typeof routes.get('/dsh-mcp-skill-panel/api'), 'function',
+  'the pre-rename API path must keep working for already-loaded clients');
 
-function request(op, args, locale) {
+function request(op, args, locale, legacy = false) {
   const body = JSON.stringify({ op, args });
   const req = Readable.from([body]);
   req.method = 'POST';
   req.headers = {
-    'x-dsh-plugin': 'dsh-skill-mcp-panel',
+    'x-dsh-plugin': legacy ? 'dsh-mcp-skill-panel' : 'dsh-skill-mcp-panel',
     'x-dsh-locale': locale,
   };
+  const handler = routes.get(legacy ? '/dsh-mcp-skill-panel/api' : '/dsh-skill-mcp-panel/api');
   return new Promise((resolve, reject) => {
     const res = {
       writeHead(status) {
@@ -112,6 +115,10 @@ function request(op, args, locale) {
   const state = await request('state', {}, 'en');
   assert.equal(state.status, 200);
   assert.equal(state.body.ok, true);
+
+  const legacyState = await request('state', {}, 'zh', true);
+  assert.equal(legacyState.status, 200);
+  assert.equal(legacyState.body.ok, true);
 }
 
 console.log('ok   HTTP errors follow x-dsh-locale for zh and en');

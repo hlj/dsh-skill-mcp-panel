@@ -46,7 +46,9 @@ export const name = 'dsh-skill-mcp-panel';
 export const inject = ['timer', 'tools'];
 
 const API_PATH = '/dsh-skill-mcp-panel/api';
+const LEGACY_API_PATH = '/dsh-mcp-skill-panel/api';
 const GATE = 'dsh-skill-mcp-panel';
+const LEGACY_GATE = 'dsh-mcp-skill-panel';
 const MAX_BODY = 64 * 1024 * 1024;
 const INSTALL_SESSION_ID = '6f0e4b5a-7c1d-4a8e-9b2f-1c3d5e7f9a0b';
 
@@ -1477,11 +1479,8 @@ export function apply(ctx) {
   ctx.inject(['webServer'], (child) => {
     const server = child.get('webServer');
     if (!server) return;
-    child.effect(() =>
-      server.register({
-        kind: 'exact',
-        path: API_PATH,
-        handler: async (req, res) => {
+    child.effect(() => {
+      const handleApi = async (req, res) => {
           const header = (key) => {
             const value = req.headers?.[key];
             return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
@@ -1494,7 +1493,8 @@ export function apply(ctx) {
           if (String(req.method ?? 'POST').toUpperCase() !== 'POST') {
             return json(405, { ok: false, error: translate(locale, 'methodNotAllowed') });
           }
-          if (header('x-dsh-plugin') !== GATE) {
+          const gate = header('x-dsh-plugin');
+          if (gate !== GATE && gate !== LEGACY_GATE) {
             return json(403, { ok: false, error: translate(locale, 'missingGate') });
           }
 
@@ -1551,8 +1551,14 @@ export function apply(ctx) {
               : localizeError(error, locale);
             return json(400, { ok: false, error: message });
           }
-        },
-      }),
-    );
+      };
+      const disposers = [API_PATH, LEGACY_API_PATH].map((path) =>
+        server.register({ kind: 'exact', path, handler: handleApi }));
+      return () => {
+        for (const dispose of disposers) {
+          if (typeof dispose === 'function') dispose();
+        }
+      };
+    });
   });
 }

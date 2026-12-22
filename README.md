@@ -35,7 +35,7 @@ If the npm package is not available yet, use the pinned GitHub install command b
 You can also install directly from GitHub. Pin a release tag so a later push cannot change what runs on your machine:
 
 ```sh
-dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.1
+dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.2
 ```
 
 Replace `web` with the DSH profile you want to use. After installation, start that profile normally and open **Skills & MCP** in the sidebar.
