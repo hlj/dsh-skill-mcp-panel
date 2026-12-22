@@ -21,8 +21,6 @@ import {
   setManagerServerEnabled,
 } from '../lib/patch.js';
 
-const DESKTOP = '/Users/lijun/.dsh/profiles/desktop/cordis.patch.yml';
-
 /**
  * Fixture shaped like the deployed desktop patch: header comments, an unrelated
  * row, and an mcp-manager block. Mutation tests run against this instead of the
@@ -65,10 +63,10 @@ function test(name, fn) {
   }
 }
 
-test('live desktop patch parses and keeps a usable manager block', () => {
-  // Smoke test against the deployed profile. It asserts structure, not an exact
-  // server list: the user owns that file and may add or remove servers.
-  const state = readPatchState(readFileSync(DESKTOP, 'utf8'));
+test('desktop patch fixture parses and keeps a usable manager block', () => {
+  // Keep tests independent of the developer's live DSH profile: it may not
+  // exist on CI, and its rows can change or be removed at any time.
+  const state = readPatchState(DESKTOP_FIXTURE);
   assert.equal(state.managerIndex >= 0, true);
   assert.ok(Array.isArray(state.managerEntries));
   for (const entry of state.managerEntries) {
