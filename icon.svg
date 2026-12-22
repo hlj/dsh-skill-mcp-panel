@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Skills &amp; MCP">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1f6feb" opacity=".12"/>
+  <rect x="10" y="14" width="44" height="9" rx="4.5" fill="#1f6feb"/>
+  <rect x="10" y="27.5" width="30" height="9" rx="4.5" fill="#1f6feb" opacity=".55"/>
+  <rect x="10" y="41" width="36" height="9" rx="4.5" fill="#1f6feb" opacity=".3"/>
+  <circle cx="50" cy="45.5" r="6" fill="none" stroke="#1f6feb" stroke-width="2.5"/>
+  <path d="M47 45.5l2.2 2.4 4-4.6" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

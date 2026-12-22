@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Skills & MCP",
+    "description": "Skills & MCP panel: use the Skills and MCP servers tabs in the sidebar to manage managed and independent MCP servers and OAuth, see servers provided by bundles and agent presets, install skills from an archive, directory, or URL, and open a skill folder or package it as ZIP.",
+    "detail": "docs/DETAIL.md"
+  }
+}

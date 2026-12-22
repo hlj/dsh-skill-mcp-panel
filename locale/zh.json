@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "技能与MCP",
+    "description": "技能与MCP 面板：在侧边栏的「技能」和「MCP 服务器」两个标签页中，管理托管/独立 MCP 服务器与 OAuth，查看安装包和智能体预设提供的服务器；从压缩包、目录或 URL 安装技能，并可打开技能目录或打包 ZIP。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
