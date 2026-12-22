@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.3] - 2026-12-22
+
+### Changed
+
+- Moved the Client and Host runtime dictionaries into `i18n/<language>.json`.
+  `locale/<language>.json` now contains only DSH plugin metadata.
+- The Host discovers language files automatically and serves the Client
+  dictionaries through the plugin API. Adding a language no longer requires
+  code changes; add `i18n/<language>.json` and optionally
+  `locale/<language>.json`.
+
 ## [0.4.2] - 2026-12-22
 
 ### Fixed

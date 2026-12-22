@@ -116,6 +116,11 @@ function request(op, args, locale, legacy = false) {
   assert.equal(state.status, 200);
   assert.equal(state.body.ok, true);
 
+  const locales = await request('client-locales', {}, 'en');
+  assert.equal(locales.status, 200);
+  assert.equal(locales.body.dictionaries.zh.nav, '技能与MCP');
+  assert.equal(locales.body.dictionaries.en.nav, 'Skills & MCP');
+
   const legacyState = await request('state', {}, 'zh', true);
   assert.equal(legacyState.status, 200);
   assert.equal(legacyState.body.ok, true);

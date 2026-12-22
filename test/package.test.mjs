@@ -41,7 +41,7 @@ for (const file of [
 ]) {
   assert.ok(existsSync(join(root, file)), `${file} must exist`);
 }
-for (const file of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'docs', 'icon.svg']) {
+for (const file of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'i18n', 'docs', 'icon.svg']) {
   assert.ok(pkg.files.includes(file), `package files must include ${file}`);
 }
 

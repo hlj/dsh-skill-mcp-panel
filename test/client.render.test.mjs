@@ -15,7 +15,7 @@ let source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 assert.match(source, /return \{\n      inject: \['slots', 'locale'\]/);
 source = source.replace(
   "    return {\n      inject: ['slots', 'locale'],",
-  '    window.__mcpTest = { McpTab, SkillsTab, Editor, Panel, MoreMenu, zh, en };\n    return {\n      inject: [\'slots\', \'locale\'],',
+  '    window.__mcpTest = { McpTab, SkillsTab, Editor, Panel, MoreMenu };\n    return {\n      inject: [\'slots\', \'locale\'],',
 );
 
 let spec = null;
@@ -114,7 +114,9 @@ assert.deepEqual([...module.inject].sort(), ['locale', 'slots']);
 
 const components = windowStub.__mcpTest;
 assert.ok(components, 'test hook must be installed');
-const { McpTab, SkillsTab, Editor, Panel, MoreMenu, zh, en } = components;
+const { McpTab, SkillsTab, Editor, Panel, MoreMenu } = components;
+const zh = JSON.parse(readFileSync(new URL('../i18n/zh.json', import.meta.url), 'utf8')).client;
+const en = JSON.parse(readFileSync(new URL('../i18n/en.json', import.meta.url), 'utf8')).client;
 const t = (key) => key;
 
 assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort(), 'both UI locales must define the same keys')

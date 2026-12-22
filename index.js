@@ -40,7 +40,14 @@ import {
 import { setSkillModelInvocation } from './lib/skill.js';
 import { parseSkillFile, scanSkillRoots, skillRoots } from './lib/roots.js';
 import { buildSkillArchive } from './lib/skill-archive.js';
-import { localizeError, localizeResult, localizedError, normalizeLocale, translate } from './lib/i18n.js';
+import {
+  CLIENT_DICTIONARIES,
+  localizeError,
+  localizeResult,
+  localizedError,
+  normalizeLocale,
+  translate,
+} from './lib/i18n.js';
 
 export const name = 'dsh-skill-mcp-panel';
 export const inject = ['timer', 'tools'];
@@ -1155,6 +1162,8 @@ export function apply(ctx) {
   }
 
   const handlers = {
+    'client-locales': async () => ({ ok: true, dictionaries: CLIENT_DICTIONARIES }),
+
     state: async (_args, locale = 'en') => ({ ok: true, ...(await state(locale)) }),
 
     'manager-set': async ({ name: serverName, entry, scope: rawScope }) => {

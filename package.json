@@ -1,6 +1,6 @@
 {
   "name": "@hlj/dsh-skill-mcp-panel",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "description": "A DeepSeek Harness plugin for managing skills and MCP servers.",
   "author": "hlj <hlj8080@gmail.com>",
@@ -44,6 +44,7 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
+    "i18n",
     "docs",
     "icon.svg",
     "README.md",

@@ -21,11 +21,19 @@ const windowStub = {
   },
 };
 const fetched = [];
+const clientLocales = {
+  zh: JSON.parse(readFileSync(new URL('../i18n/zh.json', import.meta.url), 'utf8')).client,
+  en: JSON.parse(readFileSync(new URL('../i18n/en.json', import.meta.url), 'utf8')).client,
+};
 runInNewContext(source, {
   window: windowStub,
   console,
   fetch: async (url, init) => {
-    fetched.push({ url, init });
+    const request = JSON.parse(init.body);
+    fetched.push({ url, init, op: request.op });
+    if (request.op === 'client-locales') {
+      return { ok: true, json: async () => ({ ok: true, dictionaries: clientLocales }) };
+    }
     return { ok: true, json: async () => ({ ok: true }) };
   },
 });
@@ -44,12 +52,16 @@ const React = {
 };
 
 const registrations = [];
+const registeredLocales = [];
 const localeState = { active: 'en' };
 let localeSubscriber = null;
 const ctx = {
   locale: {
     bind: () => (key) => key,
-    register: () => () => {},
+    register: (ns, dictionaries) => {
+      registeredLocales.push({ ns, dictionaries });
+      return () => {};
+    },
     getLocale: () => localeState,
     subscribe: (fn) => {
       localeSubscriber = fn;
@@ -74,7 +86,10 @@ const module = spec.factory((name) => {
 });
 
 assert.deepEqual([...module.inject].sort(), ['locale', 'slots']);
-module.apply(ctx);
+await module.apply(ctx);
+assert.equal(fetched[0].op, 'client-locales');
+assert.equal(registeredLocales.length, 1);
+assert.deepEqual(registeredLocales[0].dictionaries, clientLocales);
 await windowStub.__mcpTest.api('state', {});
 assert.equal(fetched.at(-1).init.headers['x-dsh-locale'], 'en');
 localeState.active = 'zh-CN';

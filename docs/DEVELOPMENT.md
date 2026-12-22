@@ -27,6 +27,12 @@ dsh plugin --profile <profile> add .
 
 A local `link:` installation keeps the checkout's own `node_modules`; pnpm does not install dependencies for a linked package, so run `npm ci` first. The `desktop` profile is managed by the DSH Desktop app; install the plugin from its Plugins page instead.
 
+## Internationalization
+
+- `locale/<language>.json` stores only plugin metadata (`title`, `description`, and optional `detail`), which DSH reads before activating the plugin.
+- `i18n/<language>.json` stores runtime copy in two sections: `client` for the browser UI and `host` for Host errors and session titles.
+- To add a language, copy `i18n/en.json` to `i18n/<language>.json` and translate both sections. Add `locale/<language>.json` if translated plugin metadata is available. If DSH does not already know that locale id (built-in or via a language pack), register it there as well. No code changes are required: the Host discovers language files and the Client receives their dictionaries through the plugin API.
+
 ## Development notes
 
 - `yaml` is the only third-party runtime dependency. It is used to read and edit `cordis.patch.yml`, parse MCP rows in agent presets, and parse `SKILL.md` frontmatter.
