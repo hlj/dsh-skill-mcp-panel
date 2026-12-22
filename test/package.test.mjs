@@ -23,6 +23,7 @@ assert.match(pkg.repository?.url ?? '', /github\.com\/hlj\/dsh-skill-mcp-panel/)
 assert.match(pkg.homepage ?? '', /github\.com\/hlj\/dsh-skill-mcp-panel/);
 assert.match(pkg.bugs?.url ?? '', /github\.com\/hlj\/dsh-skill-mcp-panel\/issues/);
 assert.equal(pkg.publishConfig?.access, 'public');
+assert.equal(pkg.publishConfig?.registry, 'https://registry.npmjs.org/');
 assert.ok(Array.isArray(pkg.keywords) && pkg.keywords.includes('dsh-plugin'));
 
 for (const file of [

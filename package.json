@@ -25,7 +25,8 @@
     "dsh": "^0.3.0-rc.4"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "icon": "./icon.svg",
   "exports": {
