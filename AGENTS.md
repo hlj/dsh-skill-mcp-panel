@@ -31,7 +31,6 @@
 | [`i18n/`](i18n/) | **仅存放运行时语言字典**：每个语言一个文件，含 `client` 和 `host` |
 | [`docs/DETAIL.md`](docs/DETAIL.md) / [`docs/DETAIL.zh.md`](docs/DETAIL.zh.md) | 插件详情页英文 / 中文文档 |
 | [`README.md`](README.md) / [`README.zh.md`](README.zh.md) | 面向用户的英文 / 中文说明 |
-| [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) / [`docs/DEVELOPMENT.zh.md`](docs/DEVELOPMENT.zh.md) | 面向贡献者的英文 / 中文开发指南 |
 | [`test/`](test/) | 按功能拆分的零依赖 Node 测试脚本 |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | GitHub Actions：Node 24/26 上运行测试和打包检查 |
 
@@ -127,7 +126,6 @@ Client 与 Host 通过同源 HTTP API 通信。当前 API 路径和请求头门�
 - 文档成对维护：
   - `README.md` ↔ `README.zh.md`
   - `docs/DETAIL.md` ↔ `docs/DETAIL.zh.md`
-  - `docs/DEVELOPMENT.md` ↔ `docs/DEVELOPMENT.zh.md`
 
   英文是主版本，中文版应保持内容一致。
 - 提交前至少运行 `npm test` 和 `npm pack --dry-run`。后者用于确认 `files` 列表没有遗漏运行时文件、也确认 `node_modules` 没有进入发布包。

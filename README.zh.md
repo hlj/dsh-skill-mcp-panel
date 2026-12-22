@@ -104,8 +104,6 @@ npm pack --dry-run
 
 测试覆盖 Host 处理器与文件写入、Client 渲染与语言切换、HTTP 错误本地化、技能归档以及随包元数据。仓库同时提供 GitHub Actions 工作流执行同样的检查。
 
-详细开发指南见 [docs/DEVELOPMENT.zh.md](docs/DEVELOPMENT.zh.md)。
-
 ## License
 
 MIT © hlj

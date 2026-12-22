@@ -104,8 +104,6 @@ npm pack --dry-run
 
 The test suite covers the Host handlers and file writes, Client rendering and locale switching, HTTP error localization, skill archive creation, and the bundled metadata. The repository also has a GitHub Actions workflow for the same checks.
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development guide.
-
 ## License
 
 MIT © hlj
