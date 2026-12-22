@@ -5,17 +5,15 @@ English | [简体中文](README.zh.md)
 [![CI](https://github.com/hlj/dsh-skill-mcp-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/hlj/dsh-skill-mcp-panel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A DeepSeek Harness plugin for managing skills and MCP servers. It adds **Skills & MCP** to the left sidebar, with a full-page panel that follows your DSH language setting (Simplified Chinese and English).
+A DeepSeek Harness plugin for managing skills and MCP servers. It adds **Skills & MCP** to the left sidebar, and the panel follows your DSH language setting (currently Chinese and English).
 
 ## Features
 
-- **Skills first** — the Skills tab opens by default and can be switched to MCP servers from the tab bar.
-- **Manage MCP servers** — add, edit, enable, disable, and delete managed servers and independent `dsh-mcp-client` rows; view live connection status, restart, test connections, and handle OAuth.
-- **See every active server** — read-only lists for servers provided by bundles, agent presets, plugins, and `mcp-manager/server` rows.
-- **Manage skills** — search and filter filesystem and registry skills, inspect their source, enable or disable file-backed skills, and delete them after confirmation.
-- **Install skills** — install from a ZIP/TAR archive, a local directory, or a URL through a DSH subagent.
-- **Open or package skills** — open a skill's containing folder through DSH's file service, or build a ZIP archive from the skill row menu.
-- **Two languages** — all panel copy, plugin metadata, detail pages, and Host errors are available in Simplified Chinese and English.
+- **Manage MCP servers** — add, edit, enable, disable, and delete managed servers and independent `dsh-mcp-client` rows; view connection status, restart, test connections, and handle OAuth.
+- **See all active servers** — read-only display of servers provided by bundles, agent presets, plugins, and `mcp-manager/server` rows.
+- **Manage skills** — search and filter filesystem and registry skills, view sources and details, enable or disable file-backed skills, and delete them after confirmation.
+- **Install skills** — install from an archive, a local directory, or a URL through a DSH subagent.
+- **Open or package skills** — open the skill directory through DSH's file service, or package the skill as ZIP from the skill action menu.
 
 ## Requirements
 
@@ -28,14 +26,6 @@ Install into a DSH CLI profile:
 
 ```sh
 dsh plugin --profile web add @hlj/dsh-skill-mcp-panel
-```
-
-If the npm package is not available yet, use the pinned GitHub install command below.
-
-You can also install directly from GitHub. Pin a release tag so a later push cannot change what runs on your machine:
-
-```sh
-dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.2
 ```
 
 Replace `web` with the DSH profile you want to use. After installation, start that profile normally and open **Skills & MCP** in the sidebar.
@@ -96,12 +86,7 @@ The panel actions are also registered as agent tools:
 
 ## Permissions and scope
 
-The plugin runs inside the local DSH Host and registers a same-origin HTTP API plus the two agent tools above. It can:
-
-- read and write the current profile and global `cordis.patch.yml` files;
-- inspect the local skill directories configured for DSH and the user;
-- invoke a DSH subagent to install a skill from the source you provide;
-- open a skill's directory through DSH's `desktopFiles` service when available.
+The plugin runs inside the local DSH Host and registers a same-origin HTTP API plus the two agent tools above.
 
 The plugin does not run a service of its own, collect telemetry, or send data to an external service. URL installs and OAuth follow actions you initiate through DSH and its configured services.
 
@@ -118,6 +103,8 @@ npm pack --dry-run
 ```
 
 The test suite covers the Host handlers and file writes, Client rendering and locale switching, HTTP error localization, skill archive creation, and the bundled metadata. The repository also has a GitHub Actions workflow for the same checks.
+
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development guide.
 
 ## License
 

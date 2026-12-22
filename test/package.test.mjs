@@ -31,6 +31,8 @@ for (const file of [
   'README.md',
   'README.zh.md',
   'CHANGELOG.md',
+  'docs/DEVELOPMENT.md',
+  'docs/DEVELOPMENT.zh.md',
   'client.js',
   'index.js',
   'cordis.patch.yml',

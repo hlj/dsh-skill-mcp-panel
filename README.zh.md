@@ -5,17 +5,15 @@
 [![CI](https://github.com/hlj/dsh-skill-mcp-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/hlj/dsh-skill-mcp-panel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-一个用于管理 DeepSeek Harness 技能与 MCP 服务器的插件。它会在左侧边栏加入 **技能与MCP** 入口，面板跟随 DSH 的语言设置显示简体中文或英语。
+一个用于管理 DeepSeek Harness 技能与 MCP 服务器的插件。它会在左侧边栏加入 **技能与MCP** 入口，面板跟随 DSH 的语言设置显示(目前支持中文与英语)。
 
 ## 功能
 
-- **技能页优先** — 打开面板默认显示技能页，可在顶部切换到 MCP 服务器页。
 - **管理 MCP 服务器** — 新增、编辑、启停、删除托管服务器和独立 `dsh-mcp-client` 行；查看连接状态、重启、测试连接并处理 OAuth。
 - **查看所有生效服务器** — 只读展示安装包、智能体预设、插件和 `mcp-manager/server` 行提供的服务器。
 - **管理技能** — 搜索和筛选文件技能与注册表技能，查看来源和详情，启停文件技能，并在确认后删除。
 - **安装技能** — 通过 DSH 子代理从压缩文件、本机目录或网络地址安装。
 - **打开或打包技能** — 通过 DSH 的文件服务打开技能所在目录，或在技能操作菜单中将技能打包为 ZIP。
-- **中英双语** — 面板文案、插件元数据、详情文档和 Host 错误均提供简体中文和英语。
 
 ## 环境要求
 
@@ -28,14 +26,6 @@
 
 ```sh
 dsh plugin --profile web add @hlj/dsh-skill-mcp-panel
-```
-
-如果 npm 包尚未发布，请使用下面的 GitHub 固定 tag 安装命令。
-
-也可以直接从 GitHub 安装。建议固定到发布 tag，避免之后推送悄悄改变实际运行的代码：
-
-```sh
-dsh plugin --profile web add github:hlj/dsh-skill-mcp-panel#v0.4.2
 ```
 
 将 `web` 替换为你要使用的 DSH profile。安装后正常启动该 profile，在左侧边栏打开 **技能与MCP** 即可。
@@ -96,12 +86,7 @@ dsh plugin --profile web add .
 
 ## 权限与影响范围
 
-插件运行在本机 DSH Host 内，注册一个同源 HTTP API 和上面的两个 agent 工具。它可以：
-
-- 读写当前 profile 和全局 `cordis.patch.yml`；
-- 查看 DSH 与用户配置的本机技能目录；
-- 通过 DSH 子代理执行用户发起的技能安装；
-- 在 DSH 的 `desktopFiles` 服务可用时打开技能所在目录。
+插件运行在本机 DSH Host 内，注册一个同源 HTTP API 和上面的两个 agent 工具。
 
 插件不会启动自己的常驻服务、不上报遥测，也不会向外部服务发送数据。网络地址安装和 OAuth 均来自用户通过 DSH 发起的操作，并使用 DSH 已配置的服务。
 
@@ -118,6 +103,8 @@ npm pack --dry-run
 ```
 
 测试覆盖 Host 处理器与文件写入、Client 渲染与语言切换、HTTP 错误本地化、技能归档以及随包元数据。仓库同时提供 GitHub Actions 工作流执行同样的检查。
+
+详细开发指南见 [docs/DEVELOPMENT.zh.md](docs/DEVELOPMENT.zh.md)。
 
 ## License
 
