@@ -60,7 +60,7 @@ The panel actions are also registered as agent tools for reproducible workflows:
 - Both the current profile's and the global home's `cordis.patch.yml` can be written; global writes affect every profile.
 - Manager entries and independent server rows in the current configuration prefer DSH's `configEditor`, which preserves inherited values and comments, validates configuration, and rolls back failed writes.
 - The global layer uses read → pure text transform → temp file → atomic rename; this path is also used when the current configuration has no `configEditor`. Both paths preserve comments and unrelated rows.
-- API requests require the `x-dsh-plugin: dsh-mcp-skill-panel` header and same-origin access; cross-origin requests are rejected.
+- API requests require the `x-dsh-plugin: dsh-skill-mcp-panel` header and same-origin access; cross-origin requests are rejected.
 - `serverName` must be 1–32 characters from `[A-Za-z0-9_-]`; stdio requires `command`, and streamable-http requires an http(s) URL.
 
 ## Known limitations

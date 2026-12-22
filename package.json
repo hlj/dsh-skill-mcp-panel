@@ -1,9 +1,32 @@
 {
-  "name": "@local/dsh-mcp-skill-panel",
+  "name": "@hlj/dsh-skill-mcp-panel",
   "version": "0.4.1",
-  "private": true,
   "type": "module",
-  "description": "Skills & MCP panel: manage managed and independent MCP servers, bundle- and preset-provided servers, connection status and OAuth, and install skills through a DSH subagent.",
+  "description": "A DeepSeek Harness plugin for managing skills and MCP servers.",
+  "author": "hlj <hlj8080@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hlj/dsh-skill-mcp-panel.git"
+  },
+  "homepage": "https://github.com/hlj/dsh-skill-mcp-panel#readme",
+  "bugs": {
+    "url": "https://github.com/hlj/dsh-skill-mcp-panel/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mcp",
+    "skills"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
@@ -12,7 +35,7 @@
     "./icon": "./icon.svg"
   },
   "scripts": {
-    "test": "node test/client.test.mjs && node test/client.render.test.mjs && node test/host.test.mjs && node test/i18n.test.mjs && node test/http-i18n.test.mjs && node test/patch.test.mjs && node test/roots.test.mjs && node test/skill.test.mjs && node test/skill-archive.test.mjs"
+    "test": "node test/client.test.mjs && node test/client.render.test.mjs && node test/host.test.mjs && node test/i18n.test.mjs && node test/http-i18n.test.mjs && node test/package.test.mjs && node test/patch.test.mjs && node test/roots.test.mjs && node test/skill.test.mjs && node test/skill-archive.test.mjs"
   },
   "files": [
     "index.js",
@@ -21,7 +44,10 @@
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md"
   ],
   "dependencies": {
     "yaml": "^2.9.1"
@@ -38,6 +64,5 @@
         "@deepseek-ai/dsh-client-ui-sidebar"
       ]
     }
-  },
-  "license": "MIT"
+  }
 }

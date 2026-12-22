@@ -54,7 +54,7 @@ function request(op, args, locale) {
   const req = Readable.from([body]);
   req.method = 'POST';
   req.headers = {
-    'x-dsh-plugin': 'dsh-mcp-skill-panel',
+    'x-dsh-plugin': 'dsh-skill-mcp-panel',
     'x-dsh-locale': locale,
   };
   return new Promise((resolve, reject) => {

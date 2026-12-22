@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-mcp-skill-panel',
+  id: '@hlj/dsh-skill-mcp-panel',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
 
     const NS = 'dsh.mcpSkillPanel'
     const PANEL_ID = 'mcp-skill-panel'
-    const ENDPOINT = '/dsh-mcp-skill-panel/api'
+    const ENDPOINT = '/dsh-skill-mcp-panel/api'
 
     const zh = {
       nav: '技能与MCP',
@@ -338,7 +338,7 @@ window.__ModuleLoader__.load({
         credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          'x-dsh-plugin': 'dsh-mcp-skill-panel',
+          'x-dsh-plugin': 'dsh-skill-mcp-panel',
           ...(requestLocale ? { 'x-dsh-locale': requestLocale } : {}),
         },
         body: JSON.stringify({ op, args: args || {} }),
@@ -575,7 +575,7 @@ window.__ModuleLoader__.load({
         border: 1px solid var(--dsw-alias-border-l, rgba(127,127,127,.26));
         background: var(--dsw-alias-bg-base, #ffffff); }
     `
-    const CSS_ID = 'dsh-mcp-skill-panel-css'
+    const CSS_ID = 'dsh-skill-mcp-panel-css'
     function ensureCss() {
       if (typeof document === 'undefined') return
       const existing = document.getElementById(CSS_ID)
@@ -1791,17 +1791,17 @@ window.__ModuleLoader__.load({
           syncRequestLocale()
           const unsubscribe = ctx.locale.subscribe?.(syncRequestLocale)
           return typeof unsubscribe === 'function' ? unsubscribe : undefined
-        }, 'dsh-mcp-skill-panel: request locale')
-        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-mcp-skill-panel: dictionaries')
+        }, 'dsh-skill-mcp-panel: request locale')
+        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-skill-mcp-panel: dictionaries')
         ctx.effect(() =>
           ctx.slots.inject('main', () =>
             ctx.slots.register({ name: 'main', key: PANEL_ID, locale: NS }, (props) =>
-              h(Panel, { t: props && props.t ? props.t : t }))), 'dsh-mcp-skill-panel: main panel')
+              h(Panel, { t: props && props.t ? props.t : t }))), 'dsh-skill-mcp-panel: main panel')
         ctx.effect(() =>
           ctx.slots.inject('sidebar.panellist', () =>
             ctx.slots.register({ name: 'sidebar.panellist', id: PANEL_ID, order: 50,
               label: () => t('nav'), locale: NS }, PanelIcon)),
-          'dsh-mcp-skill-panel: sidebar entry')
+          'dsh-skill-mcp-panel: sidebar entry')
       },
     }
   },

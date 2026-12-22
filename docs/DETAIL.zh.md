@@ -60,7 +60,7 @@ MCP 页顶部会用简洁的说明条再次解释「托管」与「独立」的�
 - 当前 profile 与全局 home 的 `cordis.patch.yml` 都可写；全局写入会影响所有 profile。
 - 当前配置的 manager 条目和独立服务器行优先通过 DSH 的 `configEditor` 写入：它保留继承值、保留注释、校验配置并在失败时回滚。
 - 全局层使用“读取 → 纯函数改写 → 临时文件 → 原子重命名”；当前配置没有 `configEditor` 时也退回这条路径。两者都保留注释和无关行。
-- 请求必须带 `x-dsh-plugin: dsh-mcp-skill-panel` 头且同源，跨源请求被拒绝。
+- 请求必须带 `x-dsh-plugin: dsh-skill-mcp-panel` 头且同源，跨源请求被拒绝。
 - `serverName` 必须是 1–32 位 `[A-Za-z0-9_-]`；stdio 必须有 `command`，streamable-http 必须是 http(s) URL。
 
 ## 已知限制

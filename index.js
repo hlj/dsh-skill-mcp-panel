@@ -1,5 +1,5 @@
 /**
- * dsh-mcp-skill-panel — Host half.
+ * dsh-skill-mcp-panel — Host half.
  *
  * Serves one same-origin JSON API for the browser panel and registers a small
  * set of agent tools that call the same handlers. It understands the MCP
@@ -42,11 +42,11 @@ import { parseSkillFile, scanSkillRoots, skillRoots } from './lib/roots.js';
 import { buildSkillArchive } from './lib/skill-archive.js';
 import { localizeError, localizeResult, localizedError, normalizeLocale, translate } from './lib/i18n.js';
 
-export const name = 'dsh-mcp-skill-panel';
+export const name = 'dsh-skill-mcp-panel';
 export const inject = ['timer', 'tools'];
 
-const API_PATH = '/dsh-mcp-skill-panel/api';
-const GATE = 'dsh-mcp-skill-panel';
+const API_PATH = '/dsh-skill-mcp-panel/api';
+const GATE = 'dsh-skill-mcp-panel';
 const MAX_BODY = 64 * 1024 * 1024;
 const INSTALL_SESSION_ID = '6f0e4b5a-7c1d-4a8e-9b2f-1c3d5e7f9a0b';
 
@@ -254,7 +254,7 @@ export function apply(ctx) {
     if (handle && typeof handle.dispose === 'function') {
       void handle.dispose().catch(() => {});
     }
-  }, 'dsh-mcp-skill-panel: install worker');
+  }, 'dsh-skill-mcp-panel: install worker');
 
   const readProfile = () => readText(profilePatchPath());
   const readHome = () => readText(homePatchPath());

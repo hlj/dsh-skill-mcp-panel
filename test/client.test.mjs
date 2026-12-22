@@ -31,7 +31,7 @@ runInNewContext(source, {
 });
 
 assert.ok(spec, 'client.js must call window.__ModuleLoader__.load');
-assert.equal(spec.id, '@local/dsh-mcp-skill-panel');
+assert.equal(spec.id, '@hlj/dsh-skill-mcp-panel');
 
 const React = {
   createElement: (type, props, ...children) => ({ type, props, children }),

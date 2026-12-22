@@ -37,11 +37,8 @@ bower_components
 # Compiled binary addons (https://nodejs.org/api/addons.html)
 build/Release
 
-# Dependency directories (node_modules/yaml is committed for DSH link installs)
-node_modules/*
-!node_modules/.bin/
-!node_modules/.package-lock.json
-!node_modules/yaml/
+# Dependency directories
+node_modules/
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)

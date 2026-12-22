@@ -1,6 +1,6 @@
-# dsh-mcp-skill-panel bundle patch.
+# dsh-skill-mcp-panel bundle patch.
 # 安装后由 profile 的 dsh.profile.bundles 选中，本层插入一个包根插件：
 # host 半体注册同源 HTTP API 与 agent 工具，client 半体注册主区面板与侧边栏入口。
 - insert:
     - id: mcp-skill-panel
-      name: '@local/dsh-mcp-skill-panel'
+      name: '@hlj/dsh-skill-mcp-panel'
